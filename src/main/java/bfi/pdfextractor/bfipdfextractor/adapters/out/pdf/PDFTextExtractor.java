@@ -25,7 +25,7 @@ import java.util.List;
 public class PDFTextExtractor implements TextExtractor {
     private final ImageConverter imageConverter;
 
-    @Value("${app.ocr.tessdata:/path/to/tessdata}")
+    @Value("${app.ocr.tessdata: src/main/resources/tessdata}")
     private String tessDataPath;
 
     @Override
