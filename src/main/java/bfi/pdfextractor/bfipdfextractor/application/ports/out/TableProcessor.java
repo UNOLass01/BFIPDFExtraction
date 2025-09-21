@@ -1,10 +1,14 @@
 package bfi.pdfextractor.bfipdfextractor.application.ports.out;
 
-import bfi.pdfextractor.bfipdfextractor.domain.model.Table;
+import bfi.pdfextractor.bfipdfextractor.domain.model.dto.TableDto;
+import bfi.pdfextractor.bfipdfextractor.domain.model.PagedTable;
+import bfi.pdfextractor.bfipdfextractor.domain.model.TableRegion;
+import bfi.pdfextractor.bfipdfextractor.domain.model.TextBlock;
+
 import java.util.List;
 
 public interface TableProcessor {
-    Table sanitize(Table table);
-    List<Table> sanitizeAll(List<Table> tables);
-    List<Table> mergeContinuations(List<Table> tables);
+    List<List<PagedTable>> groupMultiPageTableSequences(List<PagedTable> allTables);
+    boolean isValidTableStructure(TableDto table);
+    boolean detectSpatialOverlap(TextBlock block, TableRegion region);
 }

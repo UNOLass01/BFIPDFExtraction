@@ -4,6 +4,6 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 
-public interface ImageConverter {
-    List<Path> toImages(File pdf, Path tempDir) throws Exception;
+public interface ImageRenderer {
+    List<Path> convertDocumentToImages(File pdf, Path tempDir) throws Exception;
 }

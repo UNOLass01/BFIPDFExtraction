@@ -1,0 +1,43 @@
+Exercice clos le  31 Décembre
+Désignation de l'entreprise : CAISSE DES DEPOTS ET CONSIGNATIONS
+Durée (en mois) : 12
+"Adresse:  RUE JEAN NDENDE, IMMEUBLE ORCHIDIA LIBREVILLE BP : 8820"
+Numéro d'Identification :  793 485 N
+Bilan au 31 Décembre 2023
+--- TABLE BEGIN ---
+REF,ACTIF,NOTE,Exercice au 31 Décembre 2023,,,Exercice au 30/12/2022,REF,PASSIF,NOTE,Exercice au 31 Décembre2023,Exercice au 30/12/2022
+,,,BRUT,Amort/Deprec,Net,NET,,,,NET,NET
+AD,IMMOBILISATIONS INCORPORELLES,3,"2,098,202,476","-1,964,612,032","133,590,444","3,226,624,724",CA,CAPITAL,13,"151,663,327,384","151,663,327,384"
+AE,Frais de recherche et de prospection,,0,0,0,0,CB,Apporteurs capital non appelé (-),13,0,0
+AF,"Brevet, licences, logiciels et droits similaires",,"2,058,297,889","-1,964,612,032","93,685,857","2,656,182,115",CD,Primes liées au capital social,14,0,0
+AG,Fonds commercial et droit au bail,,-,-,0,0,CE,Ecarts de réévaluation,3E,"24,397,869,869","24,397,869,869"
+AH,Autres immobilisations incorporelles,,"39,904,587",0,"39,904,587","570,442,609",CF,Réserves indisponibles,14,"2,111,508,446","2,111,508,446"
+AI,IMMOBILISATIONS CORPORELLES,3,"52,984,699,084","-13,201,190,718","39,783,508,366","49,101,679,089",CG,Réserves libres,14,0,0
+AJ,Terrains (1),,"43,294,979,402","-7,536,390,524","35,758,588,878","47,270,431,571",CH,Report à nouveau   (+ ou -),14,"67,058,268,621","50,886,397,562"
+,"(1) dont placement en Net,,,,,,,,,,,,,,,,,,,,/",,,,,,,,,,
+AK,Bâtiments,,"6,594,060,340","-202,442,842","6,391,617,498","3,894,405,406",CJ,Résultat net de l'exercice (+ ou -),,"68,511,911","7,372,620,209"
+,"1) dont placement en Net,,,,,,,,,,,,,,,,,,,,/",,,,,,,,,,
+AL,"Aménagement, agencements et Installations",,"1,269,628,864","-1,365,608,080","-95,979,216",0,CL,Subventions d'investissement,15,"6,771,055,705","8,461,194,631"
+AM,"Matériel, mobilier et actifs biologiques",,"1,027,120,177",0,"1,027,120,177","2,900,445,005",CM,Provisions réglementées,15,0,0
+AN,Matériel de transport,,"798,910,301","-4,096,749,272","-3,297,838,971","-3,735,371,293",CP,TOTAL CAPITAUX PROPRES ET RESSOURCES ASSIMILEES,,"117,816,980,872","135,747,502,768"
+AP,Avances et acomptes versés sur immobilisations,3,"34,669,785,840","-5,011,701,763","29,658,084,077","32,505,624,404",DA,Emprunts et dettes financières diverses,16,"377,005,837","65,346,144,134"
+AQ,IMMOBILISATIONS FINANCIERES,4,"300,113,774,158","-128,382,778,220","171,730,995,938","163,344,787,106",DB,Dettes de location acquisition,16,0,0
+AR,Titres de participation,,"268,595,227,965","-128,382,778,220","171,757,162,284","290,245,953,945",DC,Provisions pour risques et charges,16,"4,052,949,054","6,188,744,625"
+AS,Autres immobilisations financières,,"31,544,712,539",,,"-126,846,823,847",DD,TOTAL DETTES FINANCIERES ET RESSOURCES ASSIMILEES,,"4,429,954,891","71,534,888,759"
+AZ,TOTAL ACTIF IMMOBILISE,3,"389,892,627,904","-148,560,282,733","241,332,345,171","248,233,058,315",DF,TOTAL RESSOURCES STABLES,,"122,246,935,763","207,282,391,527"
+BA,ACTIF CIRCULANT H.A.O,5,-,-,0,0,DH,Dettes circulantes H.A O,5,0,0
+BB,STOCKS ET ENCOURS,6,"4,288,647,123",-,"4,288,647,123","4,288,647,123",DI,"Clients, avances reçues",7,"264,224,347,051","215,497,125,268"
+BG,CREANCES ET EMPLOIS ASSIMILES,,-,-,0,0,DJ,Fournisseurs d'exploitation,17,"7,005,956,888","4,074,925,302"
+BH,"Fournisseurs, avances versées",17,"313,921,307",-,"313,921,307","43,074,294",DK,Dettes fiscales et sociales,18,"2,650,675,220","2,612,749,845"
+BI,Clients,7,"137,491,878,842",0,"137,491,878,842","134,883,408,746",DM,Autres dettes,19,"141,003,595,773","142,609,392,243"
+BJ,Autres créances,8,"-15,250,773,851","-19,477,327,683","-34,728,101,534","76,887,661,873",DN,Risque provisionnés à court terme,19,"54,276,175","54,276,175"
+BK,TOTAL ACTIF CIRCULANT,,"126,843,673,421","-19,477,327,683","107,366,345,738","216,102,792,036",DP,TOTAL PASSIF CIRCULANT,,"414,938,851,107","364,841,600,989"
+BQ,Titres de placement,9,"19,633,623,618",-,"19,633,623,618","17,289,315,127",,,,0,0
+BR,Valeurs à encaisser,10,0,-,0,0,DQ,"Banques, crédits d'escompte",20,"139,922,355",0
+BS,"Banques, chèques postaux, caisse",11,"178,112,568,182",-,"178,112,568,182","97,307,102,620",DR,"Banques, établissements financiers et crédits de trésorerie",20,0,0
+BT,TOTAL TRESORERIE- ACTIF,,"197,786,191,800","-9,536,179,319","188,250,012,481","114,596,417,747",DT,TOTAL TRESORERIE-PASSIF,,"139,922,355",0
+BU,Ecarts de conversion -actif,12,"377,005,835",-,"377,005,835","2,727,903,737",DV,Ecart de conversion- Passif,,0,0
+BZ,TOTAL GENERAL,,"714,899,498,960","-177,573,789,735","537,325,709,225","572,123,992,516",DZ,TOTAL GENERAL,,"537,325,709,225","572,123,992,516"
+,,,,,,,,Contrôle,,0,
+--- TABLE END ---
+

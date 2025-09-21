@@ -1,15 +1,17 @@
 package bfi.pdfextractor.bfipdfextractor.domain.model;
 
+import bfi.pdfextractor.bfipdfextractor.domain.model.dto.TextBlockDto;
+
 public class PagedTextBlock {
-    private TextBlock block;
+    private TextBlockDto block;
     private int pageNum;
 
-    public PagedTextBlock(TextBlock block, int pageNum) {
+    public PagedTextBlock(TextBlockDto block, int pageNum) {
         this.block = block;
         this.pageNum = pageNum;
     }
 
-    public TextBlock getBlock() {
+    public TextBlockDto getBlock() {
         return block;
     }
 

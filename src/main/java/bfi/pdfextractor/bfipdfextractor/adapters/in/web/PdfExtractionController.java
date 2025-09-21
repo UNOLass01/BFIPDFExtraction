@@ -1,5 +1,6 @@
 package bfi.pdfextractor.bfipdfextractor.adapters.in.web;
 
+import bfi.pdfextractor.bfipdfextractor.application.ports.in.ExtractionResult;
 import bfi.pdfextractor.bfipdfextractor.application.ports.in.PdfExtractionUseCase;
 import bfi.pdfextractor.bfipdfextractor.application.ports.out.DocumentClassifier;
 import bfi.pdfextractor.bfipdfextractor.exceptions.PdfProcessingException;
@@ -11,7 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -30,17 +30,16 @@ import org.springframework.web.multipart.MultipartFile;
 public class PdfExtractionController {
     private final PdfExtractionUseCase useCase;
 
-    @PostMapping(value = "/extract", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @Operation(summary = "Extract tables from PDF", description = "Classifies PDF, extracts tables, sanitizes/merges, and returns CSV content")
-    public ResponseEntity<Resource> extractTables(@RequestParam("file") @Valid MultipartFile file,
-                                                  @RequestParam(defaultValue = "NUMERIC") DocumentClassifier.PDFType typeHint) {
+    @PostMapping(value = "/extractPDF", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Operation(summary = "Extract NUMERIC and SCANNED pdf files", description = "Classifies PDF, extracts tables, sanitizes/merges, and returns CSV content or OCR text for scanned PDFs")
+    public ResponseEntity<Resource> extractPDF(@RequestParam("file") @Valid MultipartFile file) {
         try {
             validatePdf(file);
-            byte[] csvBytes = useCase.extractTables(file);
-            ByteArrayResource resource = new ByteArrayResource(csvBytes);
+            ExtractionResult result = useCase.extractPDF(file);
+            ByteArrayResource resource = new ByteArrayResource(result.getData());
             return ResponseEntity.ok()
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=extracted_tables.csv")
-                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + result.getFilename())
+                    .contentType(result.getMediaType())
                     .body(resource);
         } catch (Exception e) {
             log.error("PDF extraction failed for {}", file.getOriginalFilename(), e);

@@ -1,8 +1,9 @@
 package bfi.pdfextractor.bfipdfextractor.adapters.out.pdf;
 
 import bfi.pdfextractor.bfipdfextractor.application.ports.out.DocumentClassifier.PDFType;
-import bfi.pdfextractor.bfipdfextractor.application.ports.out.ImageConverter;
+import bfi.pdfextractor.bfipdfextractor.application.ports.out.ImageRenderer;
 import bfi.pdfextractor.bfipdfextractor.application.ports.out.TextExtractor;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sourceforge.tess4j.ITesseract;
@@ -23,10 +24,10 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class PDFTextExtractor implements TextExtractor {
-    private final ImageConverter imageConverter;
+    private final ImageRenderer imageConverter;
 
-    @Value("${app.ocr.tessdata: src/main/resources/tessdata}")
-    private String tessDataPath;
+    @Value("${ocr.tessdata.path:src/main/resources/tessdata}")
+    private String tessdataPath;
 
     @Override
     public String extractText(File pdf, PDFType type) throws Exception {
@@ -41,7 +42,7 @@ public class PDFTextExtractor implements TextExtractor {
             // SCANNED -> OCR
             Path temp = Files.createTempDirectory("pdf_ocr_");
             try {
-                List<Path> images = imageConverter.toImages(pdf, temp);
+                List<Path> images = imageConverter.convertDocumentToImages(pdf, temp);
                 String ocrText = ocrFromImages(images);
                 log.debug("Extracted text from SCANNED PDF via OCR: {} chars", ocrText.length());
                 return ocrText;
@@ -57,7 +58,7 @@ public class PDFTextExtractor implements TextExtractor {
     private String ocrFromImages(List<Path> images) throws TesseractException {
         if (images.isEmpty()) return "";
         ITesseract tesseract = new Tesseract();
-        tesseract.setDatapath(tessDataPath);
+        tesseract.setDatapath(tessdataPath);
         StringBuilder sb = new StringBuilder();
         for (Path img : images) {
             sb.append(tesseract.doOCR(img.toFile())).append("\n");

@@ -1,17 +1,17 @@
 package bfi.pdfextractor.bfipdfextractor.domain.model;
 
-import technology.tabula.Table;
+import bfi.pdfextractor.bfipdfextractor.domain.model.dto.TableDto;
 
 public class PagedTable {
-    private Table table;
+    private TableDto table;
     private int pageNum;
 
-    public PagedTable(Table table, int pageNum) {
+    public PagedTable(TableDto table, int pageNum) {
         this.table = table;
         this.pageNum = pageNum;
     }
 
-    public Table getTable() {
+    public TableDto getTable() {
         return table;
     }
 
