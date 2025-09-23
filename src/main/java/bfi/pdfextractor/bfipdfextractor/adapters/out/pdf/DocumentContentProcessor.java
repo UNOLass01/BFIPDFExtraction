@@ -48,12 +48,18 @@ public class DocumentContentProcessor {
             String line;
 
             while ((line = reader.readLine()) != null) {
-                if (line.trim().startsWith(PAGE_MARKER_PREFIX)) continue;
-                if (line.trim().equals(TABLE_BEGIN_MARKER)) {
+                String trimmed = line.trim();
+                if (trimmed.startsWith(PAGE_MARKER_PREFIX)) {
+                    // Preserve page markers to retain page numbers downstream
+                    writer.write(trimmed);
+                    writer.write("\n");
+                    continue;
+                }
+                if (trimmed.equals(TABLE_BEGIN_MARKER)) {
                     inTable = true;
                     continue;
                 }
-                if (line.trim().equals(TABLE_END_MARKER)) {
+                if (trimmed.equals(TABLE_END_MARKER)) {
                     inTable = false;
                     if (!tableLines.isEmpty()) {
                         writeStructuredTableData(tableLines, writer);
@@ -63,8 +69,8 @@ public class DocumentContentProcessor {
                     continue;
                 }
                 if (inTable) {
-                    if (!line.trim().isEmpty()) tableLines.add(line);
-                } else if (!line.trim().isEmpty()) {
+                    if (!trimmed.isEmpty()) tableLines.add(line);
+                } else if (!trimmed.isEmpty()) {
                     writer.write(line);
                     writer.write("\n");
                 }

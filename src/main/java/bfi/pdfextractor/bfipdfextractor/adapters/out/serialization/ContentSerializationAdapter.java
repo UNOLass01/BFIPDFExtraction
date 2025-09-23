@@ -18,11 +18,16 @@ import java.nio.charset.StandardCharsets;
 @RequiredArgsConstructor
 public class ContentSerializationAdapter implements ContentSerializer {
 
+    // Markers used by DocumentProcessor to delineate pages and tables
+    private static final String TABLE_BEGIN_MARKER = "--- TABLE BEGIN ---";
+    private static final String TABLE_END_MARKER = "--- TABLE END ---";
+    private static final String PAGE_MARKER_PREFIX = "### PAGE";
+
     @Override
     public byte[] serializeToCsv(DocumentExtractionResult result) {
         // For NUMERIC PDFs, extract content from domain objects
         if (result.hasTabularContent()) {
-            return extractContentAsBytes(result);
+            return extractContentAsBytes(result, true);
         }
         return new byte[0];
     }
@@ -31,21 +36,29 @@ public class ContentSerializationAdapter implements ContentSerializer {
     public byte[] serializeToText(DocumentExtractionResult result) {
         // For SCANNED PDFs, extract content from domain objects
         if (result.hasTextContent()) {
-            return extractContentAsBytes(result);
+            return extractContentAsBytes(result, false);
         }
         return new byte[0];
     }
 
     @Override
     public String getFilename(DocumentExtractionResult result, String originalFilename) {
-        // Generate filename based on domain result
-        String baseName = originalFilename != null ?
-            originalFilename.replaceFirst("\\.[^.]+$", "") : "extracted";
+        // Generate timestamp in the same format: YYYYMMDD_HHMMSS
+        java.time.LocalDateTime now = java.time.LocalDateTime.now();
+        java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
+        String timestamp = now.format(formatter);
+
+        // Extract base name from original filename
+        String baseName = "content";
+        if (originalFilename != null && !originalFilename.isEmpty()) {
+            baseName = originalFilename.replaceFirst("\\.[^.]+$", "");
+            baseName = baseName.replaceAll("[^a-zA-Z0-9_-]", "_");
+        }
 
         if (result.hasTabularContent()) {
-            return baseName + "_tables.csv";
+            return baseName + "_" + timestamp + ".csv";
         } else {
-            return baseName + "_text.txt";
+            return "ocr_text_" + timestamp + ".txt";
         }
     }
 
@@ -58,13 +71,48 @@ public class ContentSerializationAdapter implements ContentSerializer {
         }
     }
 
-    private byte[] extractContentAsBytes(DocumentExtractionResult result) {
+    private byte[] extractContentAsBytes(DocumentExtractionResult result, boolean includeMarkers) {
         StringBuilder content = new StringBuilder();
 
+        int lastPage = -1;
         for (ContentBlock block : result.getContent()) {
-            content.append(block.getContent());
+            if (includeMarkers) {
+                // Emit page marker when the page changes (preserve original segmentation)
+                if (block.getPageNumber() != lastPage) {
+                    if (content.length() > 0 && content.charAt(content.length() - 1) != '\n') {
+                        content.append('\n');
+                    }
+                    content.append(PAGE_MARKER_PREFIX).append(' ').append(block.getPageNumber()).append('\n');
+                    lastPage = block.getPageNumber();
+                }
+            }
+
             if (block.getType() == ContentBlock.ContentType.TABLE) {
-                content.append("\n");
+                if (includeMarkers) {
+                    // Wrap table content with markers to preserve boundaries
+                    content.append(TABLE_BEGIN_MARKER).append('\n');
+                }
+
+                String tableContent = block.getContent();
+                if (tableContent != null && !tableContent.isEmpty()) {
+                    content.append(tableContent);
+                    if (tableContent.charAt(tableContent.length() - 1) != '\n') {
+                        content.append('\n');
+                    }
+                }
+
+                if (includeMarkers) {
+                    content.append(TABLE_END_MARKER).append('\n');
+                }
+            } else {
+                // Text content as-is
+                String textContent = block.getContent();
+                if (textContent != null && !textContent.isEmpty()) {
+                    content.append(textContent);
+                    if (textContent.charAt(textContent.length() - 1) != '\n') {
+                        content.append('\n');
+                    }
+                }
             }
         }
 

@@ -23,7 +23,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/pdf")
-@Tag(name = "PDF Extraction", description = "Extract tables from PDFs to CSV")
+@Tag(name = "PDF Extraction & Database Storage", description = "Extract tables from PDFs to CSV/text and automatically save tables to database")
 @Slf4j
 @RequiredArgsConstructor
 @Validated
@@ -31,12 +31,19 @@ public class PdfExtractionController {
     private final PdfExtractionUseCase useCase;
 
     @PostMapping(value = "/extractPDF", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @Operation(summary = "Extract NUMERIC and SCANNED pdf files", description = "Classifies PDF, extracts tables, sanitizes/merges, and returns CSV content or OCR text for scanned PDFs")
+    @Operation(
+        summary = "Extract PDF and save tables to database",
+        description = "Classifies PDF, extracts tables, saves tables to database automatically, and returns CSV content or OCR text for scanned PDFs. Tables are stored in database with auto-generated document ID."
+    )
     public ResponseEntity<Resource> extractPDF(@RequestParam("file") @Valid MultipartFile file) {
         try {
             validatePdf(file);
             ExtractionResult result = useCase.extractPDF(file);
             ByteArrayResource resource = new ByteArrayResource(result.getData());
+
+            log.info("PDF processed successfully: {} - Tables automatically saved to database",
+                    file.getOriginalFilename());
+
             return ResponseEntity.ok()
                     .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + result.getFilename())
                     .contentType(result.getMediaType())
